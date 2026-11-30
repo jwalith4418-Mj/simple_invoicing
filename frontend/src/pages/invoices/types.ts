@@ -48,9 +48,14 @@ export function createItem(id: number, productId = '', unitPrice = ''): InvoiceF
     quantity: '1',
     unit_price: unitPrice,
     description: '',
-    discount_type: '',
+    discount_type: 'percentage',
     discount_value: '',
     serials: [],
     autoFilled: true,
   };
+}
+
+/** Older saved lines may not have picked a type; show the safe default when editing them. */
+export function lineDiscountType(value: DiscountType | null | undefined): DiscountType {
+  return value === 'net' ? 'net' : 'percentage';
 }

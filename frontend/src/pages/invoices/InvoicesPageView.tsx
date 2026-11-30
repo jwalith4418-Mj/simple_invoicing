@@ -82,7 +82,7 @@ import {
 import { lineDroppedOnSave, lineEnterAction, lineEnterField, linesToSave } from './lineEntry';
 import { LineDetailsToggle, MORE_OPTIONS_ID, MoreOptionsToggle, PlaceOfSupplyLine, PricesIncludeGstNote } from './components/ComposerDisclosures';
 import { FieldError, useFormFieldErrors } from '../../hooks/useFormFieldErrors';
-import { createItem, type InvoiceFormItem } from './types';
+import { createItem, lineDiscountType, type InvoiceFormItem } from './types';
 import { defaultPaymentAccountId } from '../../utils/cashBank';
 import {
   billDiscountProblem,
@@ -1355,7 +1355,7 @@ export default function InvoicesPage() {
       quantity: String(line.quantity),
       unit_price: String(line.unit_price),
       description: line.description ?? '',
-      discount_type: (line.discount_type || '') as '' | 'percentage' | 'net',
+      discount_type: lineDiscountType(line.discount_type),
       discount_value: line.discount_value != null ? String(line.discount_value) : '',
       serials: line.serial_numbers ?? [],
       autoFilled: false,
@@ -1421,7 +1421,7 @@ export default function InvoicesPage() {
       quantity: String(line.quantity),
       unit_price: String(line.unit_price),
       description: line.description ?? '',
-      discount_type: (line.discount_type || '') as '' | 'percentage' | 'net',
+      discount_type: lineDiscountType(line.discount_type),
       discount_value: line.discount_value != null ? String(line.discount_value) : '',
       /* Serials are physical units, and the copy is not those units. The
          duplicate arrives with none, and cannot be saved until they are
