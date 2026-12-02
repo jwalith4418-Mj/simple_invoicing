@@ -13,5 +13,6 @@ describe('invoice-line discount defaults (#1224)', () => {
     expect(lineDiscountType(null)).toBe('percentage');
     expect(lineDiscountType(undefined)).toBe('percentage');
     expect(lineDiscountType('net')).toBe('net');
+    expect(lineDiscountType('unexpected')).toBe('percentage');
   });
 });
