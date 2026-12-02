@@ -56,6 +56,6 @@ export function createItem(id: number, productId = '', unitPrice = ''): InvoiceF
 }
 
 /** Older saved lines may not have picked a type; show the safe default when editing them. */
-export function lineDiscountType(value: DiscountType | null | undefined): DiscountType {
+export function lineDiscountType(value: string | null | undefined): DiscountType {
   return value === 'net' ? 'net' : 'percentage';
 }
